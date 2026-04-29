@@ -11,7 +11,7 @@ Most teams miss this because they start from architecture diagrams. Start from o
 
 ## Why This Matters
 
-This guide is the shortest path from concept to evidence. It helps you validate trust and durability behavior before system-level adoption decisions.
+This guide gets you from concept to evidence fast. Prove the trust and durability path before you spend time on system-level adoption arguments.
 
 ## What You'll Prove
 
@@ -21,7 +21,7 @@ This guide is the shortest path from concept to evidence. It helps you validate 
 
 ## Next Action
 
-Complete the 10-minute first win below, then continue into `Consensus Model` as your primary deep dive.
+Do the 10-minute first win below, then go straight to `Consensus Model` for the mechanics.
 
 ## Who This Is For
 
@@ -69,8 +69,8 @@ cd oak-chain-infra
 ./modes/mock/validators/lifecycle/start-cluster.sh
 ```
 
-`start-cluster.sh` is the current public local validator workflow.
-It builds `jackrabbit-oak`, starts three validators, and also brings up the local OPS proxy adapter from `oak-chain-edge-worker`.
+`start-cluster.sh` is the current public path for a local validator cluster.
+It builds `jackrabbit-oak`, starts three validators, and brings up the local OPS proxy adapter from `oak-chain-edge-worker`.
 
 ## Verify It's Working
 
@@ -136,4 +136,4 @@ curl "http://localhost:8090/api/explore?path=/oak-chain/content/test/hello"
 
 ## Next Steps
 
-Primary next step: [Consensus Model](/guide/consensus) to understand exactly how replication and finality are enforced.
+Next: [Consensus Model](/guide/consensus) for the exact replication and finality mechanics.

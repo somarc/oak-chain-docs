@@ -9,15 +9,15 @@ Oak Chain is a distributed content repository that bridges Ethereum's economic s
 
 ## Two Deployment Models
 
-Oak Chain supports two distinct integration patterns, each optimized for different use cases and existing infrastructure.
+Oak Chain has two integration patterns because the constraints are actually different.
 
-**Why two models?** We asked: What are the fundamental constraints?
+**Why two models?** We started with the hard constraints:
 
 - **Constraint 1**: New apps don't need AEM's complexity → SDK model
 - **Constraint 2**: Existing AEM customers can't migrate → Connector model
 - **Constraint 3**: Both need the same validator infrastructure → Shared architecture
 
-We didn't force one model. We optimized for utility × impact: SDK for new projects (high impact potential), Connector for existing AEM (high utility for entrenched users).
+We do not force one path. The split is simple: SDK for net-new applications, Connector for entrenched AEM estates, one validator core underneath both.
 
 <FlowGraph flow="two-models" :height="340" />
 
@@ -87,7 +87,7 @@ Both models share the same validator cluster and storage layer:
 
 <div class="key-insight">
 
-**Key insight**: Validators store **CIDs only** (46 bytes), not binaries. Binaries live at the author's source, enabling decentralized storage while keeping validator storage costs minimal.
+**Key insight**: Validators keep **CIDs only** (46 bytes), not binaries. The binary stays with the author or pinning layer, which keeps validator state lean.
 
 </div>
 
@@ -97,12 +97,12 @@ Both models share the same validator cluster and storage layer:
 
 The diagram above shows both integration models side-by-side:
 
-- **Top flow (Model 1)**: Shows blockchain-native applications (EDS) connecting directly to validators via HTTPS API
-- **Bottom flow (Model 2)**: Shows existing AEM systems mounting Oak Chain via HTTP segment transfer
-- **"Model 1" and "Model 2" labels**: These are visual labels identifying each integration pattern, not functional components in the data flow
-- **Shared IPFS node**: Both models reference the same Author IPFS storage for binaries
+- **Top flow (Model 1)**: blockchain-native applications such as EDS connect directly to validators over HTTPS
+- **Bottom flow (Model 2)**: existing AEM systems mount Oak Chain over HTTP segment transfer
+- **"Model 1" and "Model 2" labels**: visual labels only, not functional nodes in the data path
+- **Shared IPFS node**: both models reference the same author-controlled binary storage
 
-Both models converge at the same validator cluster and Ethereum layer—the difference is in how applications connect to Oak Chain.
+Both paths terminate at the same validator cluster and Ethereum layer. The difference is the entry surface, not the trust core.
 
 </div>
 
@@ -134,7 +134,7 @@ Everything else is a separate plane.
 └─────────────────────────────────────────────────────────────┘
 ```
 
-The compact framing lives here. The fuller visual companion is [Write Flow + Content Fabric](/write-flow-and-content-fabric).
+This page keeps the framing compact. The fuller visual companion is [Write Flow + Content Fabric](/write-flow-and-content-fabric).
 
 <div class="layer-section">
 
@@ -272,9 +272,9 @@ stateDiagram-v2
 
 ## Storage Architecture
 
-**Why Oak segments?** When told "you can't scale Oak to planetary scale," we asked "why?"
+**Why Oak segments?** The usual objection is that Oak does not scale this far. We think that confuses a product boundary with a physics boundary.
 
-The answer: You can. Oak segments are immutable, append-only, and content-addressed. The constraint isn't physics—it's engineering. We optimized for what matters: TB-scale segment stores, lazy segment fetching, hierarchical GC. The "impossible" became tractable by breaking down to fundamentals.
+Oak segments are already immutable, append-only, and content-addressed. The real work is engineering around TB-scale stores: lazy segment fetching, hierarchical GC, and disciplined sync boundaries.
 
 ### Oak Segments
 

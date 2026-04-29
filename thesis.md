@@ -142,11 +142,11 @@ Oak Chain brings those guarantees into Oak's write path.
 
 **Immutable velocity** is the simplest way to say it.
 
-EDS is the delivery layer. Its superpower is **velocity of content** at the edge. It does not solve content provenance.
+EDS is the delivery layer. It wins on **content velocity** at the edge. It does not solve provenance.
 
-Oak is the persistence layer. Its superpower is **immutable content history** via TarMK's append-only DAG.
+Oak is the persistence layer. It wins on **immutable content history** through TarMK's append-only DAG.
 
-Oak Chain is the bridge that makes both true at once:
+Oak Chain is the bridge that lets both stay true at once:
 
 - **Fast, responsive content at the edge** (EDS)
 - **Backed by immutable, consensus-verified persistence** (Oak)
@@ -160,7 +160,7 @@ We are thinking in terms of a **distributed content fabric**:
 - We expose that content through an **OpenAPI / AEM connector**, so it can flow across a distributed network.
 - We solve Oak's hard problems (DAG fan-out, delete/compaction economics) at the consensus layer.
 
-**The innovation is the bridge**, not the editor. We don't replace Oak or AEM. We make their persistence **global, verifiable, and economically sustained**.
+**The bet is the bridge**, not the editor. We do not replace Oak or AEM. We make their persistence **global, verifiable, and economically sustained**.
 
 ---
 
@@ -225,12 +225,13 @@ That does not invalidate the primitive, but it does constrain the wedge.
 
 ### Utility × Impact
 
-We prioritize by `how useful × how many people impacted`. Oak Chain's utility is highest for:
+We prioritize by `how useful × how many people impacted`.
+That points Oak Chain at:
 - **Fortune 500 enterprises** (high impact: millions of users)
 - **Content that needs cryptographic proof** (high utility: regulatory, legal, financial)
 - **Decentralized applications** (high utility: new use cases, high impact: global scale)
 
-We're not building for glory. We're building for real value.
+We're not building for glory. We're building where the guarantees matter.
 
 ---
 
@@ -278,9 +279,9 @@ We started with fundamentals: what are the atoms of this problem?
 - **Consensus** → Aeron Raft (production-grade, not custom-built)
 
 We reasoned up from those fundamentals, not by analogy.
-We did not ask "what is like AEM?"
+We did not ask "what looks like AEM?"
 We asked "what trust boundary is missing?"
-The answer was simple: settlement on Ethereum, content on Oak, consensus in between.
+The answer was narrow: settlement on Ethereum, content on Oak, consensus in between.
 
 <div style="display: flex; flex-direction: column; align-items: center; margin: 2rem 0;">
   <img src="/rickrubin.jpeg" alt="Rick Rubin" style="max-width: 360px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);" />

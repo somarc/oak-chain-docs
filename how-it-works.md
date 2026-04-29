@@ -5,11 +5,11 @@ next: /architecture
 
 # How Oak Chain Works
 
-Interactive visual diagrams showing the architecture and data flows. **Click nodes** to see details, or hit **Play Animation** to watch data flow through the system.
+Use the diagrams below as the shortest path through the system. **Click nodes** for detail, or hit **Play Animation** to watch the flow.
 
 ## Architecture Overview
 
-The complete system: Authors create content (via AEM Connector or SDK), MetaMask handles payments, validators reach consensus, IPFS stores binaries, and Edge Delivery serves content globally.
+This is the whole loop: authors write through AEM Connector or SDK, wallets fund the write, validators reach consensus, IPFS carries binaries, and Edge Delivery serves the result.
 
 <FlowGraph flow="architecture" :height="380" />
 
@@ -18,10 +18,10 @@ The complete system: Authors create content (via AEM Connector or SDK), MetaMask
 ## Content Write Flow
 
 When an author creates or modifies content in Sling, the network first resolves
-which cluster owns that wallet namespace. If the request reaches the wrong
-cluster, it is redirected before queueing. The authoritative cluster then
-accepts the **signed proposal**, replicates it across its own Aeron validators,
-and commits it to the local Oak segment store.
+which cluster owns that wallet namespace. If the request lands on the wrong
+cluster, it is redirected before queueing. If it lands on the right one, the
+authoritative cluster accepts the **signed proposal**, replicates it across its
+own Aeron validators, and commits it to the local Oak segment store.
 
 <FlowGraph flow="write" :height="420" />
 
@@ -54,7 +54,7 @@ Validators monitor those events and authorize writes for the paying wallet addre
 
 ### Payment Classes
 
-The payment contract exposes three classes. Those classes determine price, while release into consensus is handled by Oak's adaptive packing buffer.
+The payment contract exposes three classes. Price comes from the contract; release into consensus is still governed by Oak's adaptive packing buffer.
 
 | Class | Current V1 Price | Typical Fit |
 |------|------------------|-------------|
@@ -81,7 +81,7 @@ Binary assets (images, PDFs, videos) are stored on **IPFS**, not in Oak segments
 
 ## Raft Consensus State Machine
 
-Validators use **Aeron Raft** for consensus. Nodes start as Followers, become Candidates on election timeout, and Leaders if they win majority votes. Leaders send heartbeats to maintain authority.
+Validators use **Aeron Raft** for consensus. Nodes start as Followers, campaign as Candidates on timeout, and become Leaders only after majority vote. Leaders hold authority by sending heartbeats.
 
 <FlowGraph flow="consensus" :height="420" />
 
@@ -148,14 +148,14 @@ Validators use **Aeron Raft** for consensus. Nodes start as Followers, become Ca
 
 ### Why These Principles?
 
-We didn't choose these arbitrarily. We broke down to fundamentals:
+These principles came out of first-principles constraints, not branding:
 
 - **What is identity?** → Cryptographic proof (wallet), not username/password
 - **What is authorization?** → Economic proof (payment), not role-based access
 - **What is truth?** → Consensus (majority), not single-authority
 - **What is persistence?** → Immutable (append-only), not mutable databases
 
-We reasoned up from these atoms. The result: a system that's fundamentally different from traditional CMS, but built on proven primitives (Ethereum, Oak, Raft).
+We worked upward from those atoms. The result is not a traditional CMS trust model. It is a content system built from Ethereum, Oak, and Raft instead of admin roles and mutable databases.
 
 ---
 

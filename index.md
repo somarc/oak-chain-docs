@@ -54,7 +54,7 @@ features:
 <div class="attention-first attention-reveal">
   <p class="attention-kicker">For teams running AEM or Oak in production</p>
   <h2 class="attention-hook">Your current stack can publish content, but it cannot natively prove who authorized each critical write.</h2>
-  <p class="attention-body">Oak Chain keeps your Oak mental model and adds signed intent, ETH-backed policy, and validator consensus as a verifiable trust path.</p>
+  <p class="attention-body">Oak Chain keeps the Oak mental model, then hardens the write path with signed intent, ETH-backed policy, and validator consensus.</p>
   <div class="attention-actions">
     <a class="attention-cta" href="/guide/">Run the 10-minute proof</a>
     <a class="attention-cta-secondary" href="/thesis">Read the strategic thesis</a>
@@ -76,13 +76,12 @@ If your immediate question is "can this work with our Oak workflows?", run one l
 
 ### Axiom 1: Ethereum Is Durable Settlement Infrastructure
 
-Ethereum is no longer a speculative side system.
-It is an active settlement layer for stablecoins, tokenized assets, and institutional transaction flows.
+Ethereum is no longer a speculative side rail.
+It already carries stablecoins, tokenized assets, and institutional settlement.
 
-Major financial and payment operators now use Ethereum-adjacent rails in production, while validators and stakers secure the network with globally distributed economic weight.
-The result is a settlement substrate that keeps operating under real-world load, with transparent state and predictable execution rules.
+Major financial operators now move real value across Ethereum-aligned rails, and the network keeps clearing in public.
 
-**For Oak Chain, this is an architectural constant: the base asset is ETH.**
+**For Oak Chain, this is an architectural constant: ETH is the base asset.**
 
 </div>
 
@@ -92,10 +91,10 @@ The result is a settlement substrate that keeps operating under real-world load,
 
 Oak is the repository core behind Adobe Experience Manager (AEM), the platform many enterprises use to run content, assets, and digital experience delivery at scale.
 
-Oak is not universal, but it is deeply embedded where content workflows are expensive to replace.
-That includes global commerce catalogs, marketing sites, customer portals, regulated content workflows, and high-traffic public properties.
+Oak is not universal, but it is deeply embedded in the systems teams least want to rip out.
+Think commerce catalogs, marketing estates, customer portals, regulated publishing flows, and other properties where content mistakes are expensive.
 
-**Oak Chain does not replace Oak. It extends Oak's write path with signed writes, payment proofs, and validator consensus.**
+**Oak Chain does not replace Oak. It hardens Oak's write path with signatures, payment proofs, and validator consensus.**
 
 </div>
 
@@ -149,7 +148,7 @@ Oak Chain combines Ethereum's payment/finality model with Oak's content model.
   </div>
   <div class="moment">
     <h4>Oak Chain is the integration layer</h4>
-    <p>The same Oak development model, now combined with signatures, payment proofs, and validator consensus.</p>
+    <p>Keep the Oak model. Add signatures, payment proofs, and validator consensus at the write boundary.</p>
   </div>
 </div>
 
@@ -176,7 +175,7 @@ Oak Chain combines Ethereum's payment/finality model with Oak's content model.
   <div class="path-step"><strong>6.</strong> State persists in Oak + CID graph</div>
 </div>
 
-Every accepted write is signed, economically authorized, replicated, and durable.
+Every accepted write leaves a stronger trail: signed, paid for, replicated, durable.
 
 ---
 
@@ -215,7 +214,7 @@ Every accepted write is signed, economically authorized, replicated, and durable
   <a class="quicklink-card" href="architecture">
     <span class="quicklink-kicker">Design</span>
     <h4>Architecture</h4>
-    <p>The five-layer model from API to storage and consensus.</p>
+    <p>The deployment models, operational planes, and storage stack.</p>
     <span class="quicklink-cta">View Architecture →</span>
   </a>
   <a class="quicklink-card" href="guide/">
