@@ -5,23 +5,9 @@ next: /guide/binaries
 
 # Content Consumption Guide
 
-How consumers read Oak Chain content in practice.
+Oak Chain is API-first by design. Consumers read via validator APIs and (optionally) the SSE stream — not by drilling into AEM or Felix runtime consoles, which expose implementation surfaces that change without contract guarantees. Picking the correct read mode for each workload — point reads, listings, streaming, binaries — is the difference between a consumer that scales with write volume and one that breaks the moment cluster load shifts.
 
-This project is API-first. Consumers should read via validator APIs (and optional streaming), not by relying on AEM/Felix runtime consoles.
-
-## Why This Matters
-
-Consumer reliability depends on picking the correct read mode for each workload instead of treating all reads as the same.
-
-## What You'll Prove
-
-- You can select the right API surface for point reads, listings, streaming, and binaries.
-- You can reduce read complexity by using wallet-scoped and event-driven patterns.
-- You can design consumers that remain stable under changing write volume.
-
-## Next Action
-
-Choose one consumption mode below that matches your use case, then build and test that path before adding others.
+The four consumption modes below cover the realistic surface area. Pick one that matches your immediate use case, build and test that path, then add others as needed.
 
 ## Consumption Modes
 

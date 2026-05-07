@@ -5,9 +5,9 @@ next: /bull-case
 
 # The Thesis
 
-Oak Chain stands on two axioms.
-They are not certainties.
-They are the operating assumptions this project treats as real enough to build against.
+Oak Chain is content provenance infrastructure for Apache Oak — operating below JCR, leaving the application surface untouched. The reason it can credibly exist as infrastructure rather than another platform pitch comes down to two operating assumptions: that Ethereum is now durable settlement infrastructure, not speculation, and that Oak is too entrenched in enterprise content estates to be replaced.
+
+These are not certainties. They are the operating assumptions this project treats as real enough to build against — and they're what make a write-path provenance layer architecturally tractable in 2026 in a way it wasn't five years ago.
 
 This page is the strategic narrative. For implementation details and runnable steps, start with the [Developer Guide](/guide/).
 
@@ -37,11 +37,20 @@ The exact product mix will keep changing, but the direction is already clear: ma
 - J.P. Morgan continues to expand tokenized asset and payment infrastructure that touches public-chain environments
 - Signal: even the most conservative operators are now building for onchain interoperability
 
+**BitMine + Beast Industries**
+- BitMine Immersion Technologies (NYSE: BMNR), chaired by Tom Lee of Fundstrat, holds the largest known Ethereum treasury — 5.18 million ETH (~4.21% of total supply, ~$13.1 billion) as of May 2026, with ~84% actively staked
+- January 2026: BitMine invested $200 million into Beast Industries, MrBeast's media platform reaching 450M+ subscribers and 5B+ monthly views
+- Tom Lee on the deal: Ethereum is "the future of finance" and the partnership "blurs what is a service versus what's digital money"
+- Beast Industries CEO Jeff Housenbold confirmed plans to integrate DeFi primitives into future financial-services products
+- Signal: institutional ETH capital is now flowing *into* content infrastructure, not just *through* settlement rails. The other three examples are finance reaching toward Ethereum; this one is content reaching back
+
 **The Pattern**
 
 These are not niche crypto-native firms.
 They are institutions that move slowly, spend heavily on compliance, and do not casually expose themselves to new settlement infrastructure.
 When they ship in public, it matters.
+
+The BitMine→Beast deal is the most direct preview of where Oak Chain's two axioms collide. A multi-billion-dollar Ethereum treasury actively staking yield infrastructure is now also funding the operating company behind the largest content platform in the world — and that operating company has stated, on the record, that it intends to integrate DeFi primitives into its product surface. Content infrastructure absorbing Ethereum-native economic primitives is no longer hypothetical. The trust, attribution, and economic-governance gap that separates "content can be published fast" from "content can be cryptographically attributed at scale" is now a live commercial question, not a thought experiment.
 
 > This project treats Ethereum's dominance as physics, not opinion.
 

@@ -60,8 +60,8 @@ We do not force one path. The split is simple: SDK for net-new applications, Con
 - **Oak Chain Connector** installs as an AEM package (OSGi bundle)
 - Uses Oak's **composite mount** pattern to mount `/oak-chain` read-only
 - AEM authors continue using familiar JCR API and Sling patterns
-- Connector handles HTTP segment transfer and wallet services
-- Validators serve Oak segments via `oak-segment-http` module
+- Connector handles segment gossip and wallet services
+- Validators serve Oak segments via **`oak-segment-gossip`** (currently implemented as the `oak-segment-http` module)
 - **Example**: Existing AEM 6.5, AEM Cloud Service, or custom Oak deployments
 
 **Best for**:
@@ -98,7 +98,7 @@ Both models share the same validator cluster and storage layer:
 The diagram above shows both integration models side-by-side:
 
 - **Top flow (Model 1)**: blockchain-native applications such as EDS connect directly to validators over HTTPS
-- **Bottom flow (Model 2)**: existing AEM systems mount Oak Chain over HTTP segment transfer
+- **Bottom flow (Model 2)**: existing AEM systems mount Oak Chain over `oak-segment-gossip` (peer-to-peer segment relay between clusters)
 - **"Model 1" and "Model 2" labels**: visual labels only, not functional nodes in the data path
 - **Shared IPFS node**: both models reference the same author-controlled binary storage
 
@@ -127,7 +127,7 @@ Everything else is a separate plane.
 │  Cluster announcements, registry, route hints               │
 ├─────────────────────────────────────────────────────────────┤
 │  Plane 2: Cross-Cluster Reads                               │
-│  Lazy read-only mounts, HTTP segment transfer               │
+│  Lazy read-only mounts, oak-segment-gossip                  │
 ├─────────────────────────────────────────────────────────────┤
 │  Plane 1: Intra-Cluster Consensus                           │
 │  Aeron cluster, local writes, authoritative repository      │
@@ -188,7 +188,7 @@ Only the wallet owner can write to their namespace. Self-sovereign, no central a
 
 **Remote clusters are mounted lazily and read-only.**
 
-Every cluster can mount other clusters over HTTP segment transfer to build a
+Every cluster can mount other clusters over `oak-segment-gossip` to build a
 broader read view. Those remote mounts are:
 
 - read-only
@@ -310,9 +310,9 @@ graph LR
 
 ---
 
-## HTTP Segment Transfer
+## Cross-Cluster Mounts via `oak-segment-gossip`
 
-Any Oak-based system can mount Oak Chain read-only via **Oak Chain Connector** (for AEM) or **Oak Chain SDK** (for other applications):
+Any Oak-based system can mount Oak Chain read-only via **Oak Chain Connector** (for AEM) or **Oak Chain SDK** (for other applications). The transport is `oak-segment-gossip` — a peer-to-peer segment relay served over HTTP, currently shipping as the `oak-segment-http` module in `jackrabbit-oak`.
 
 <FlowGraph flow="aem-integration" :height="280" />
 

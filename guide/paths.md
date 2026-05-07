@@ -5,22 +5,9 @@ next: /guide/binaries
 
 # Content Paths
 
-Oak Chain uses wallet-based namespacing with deterministic ownership and
-routing.
+Oak Chain uses wallet-based namespacing with deterministic ownership and routing. The path is itself a contract: it encodes who can write where, how content shards across nodes, and how the indexer organizes retrieval. Get the path structure wrong and you get unpredictable ownership semantics and brittle queries; get it right and ownership is wallet-cryptographic, sharding falls out for free, and AEM-style sub-paths (`/content`, `/conf`, `/apps`) work normally inside each wallet's scope.
 
-## Why This Matters
-
-Path design is a core contract for routing, ownership boundaries, and query behavior across the network.
-
-## What You'll Prove
-
-- You can derive deterministic wallet-root paths from wallet identity.
-- You can separate organization scopes under one wallet namespace.
-- You can structure content for predictable indexing and retrieval.
-
-## Next Action
-
-Map one real wallet and organization structure to the path template below before implementing write flows.
+Map one real wallet and organization structure to the template below before implementing write flows.
 
 ## Path Structure
 

@@ -5,21 +5,9 @@ next: /guide/economics
 
 # Oak Chain Primary Signals
 
-This page defines the primary operational signals for Oak Chain and how to interpret them under real load.
+Raw counters in `queue/stats` look contradictory unless interpreted as a pipeline: proposals get accepted, then verified, then finalized, then durability-acknowledged. Without shared signal definitions, two teams looking at the same dashboard reach different conclusions about where pressure is building. Primary Signals defines the canonical state vocabulary (`IDLE`, `FILLING`, `DRAINING`, `CONSTRAINED`) and how each signal maps to a stage in the write pipeline, so dashboards and runbooks share one language.
 
-## Why This Matters
-
-Without shared signal definitions, teams misread queue pressure and diagnose the wrong bottleneck during incidents.
-
-## What You'll Prove
-
-- You can interpret queue, verifier, durability, and replication signals as one pipeline.
-- You can label system state consistently across dashboards and runbooks.
-- You can detect settle vs constrained behavior using trend-based metrics.
-
-## Next Action
-
-Use this page while viewing live `queue/stats` output, then tag the system state (`IDLE`, `FILLING`, `DRAINING`, or `CONSTRAINED`) from real data.
+Use this page while viewing live `queue/stats` output, then tag the system state from real data.
 
 ## Why This Exists
 

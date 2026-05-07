@@ -5,23 +5,9 @@ next: /guide/consensus
 
 # Developer Guide
 
-If you need to trust who wrote content and why it was accepted, start by running Oak Chain locally and verifying one signed write.
+If you need to trust who wrote content and why it was accepted, start by running Oak Chain locally and verifying one signed write. Most teams miss this because they start from architecture diagrams; start from observable behavior first. The 10-minute first win below stands a 3-validator cluster, confirms leader/follower state, submits one signed write, and reads it back — that's the trust-and-durability path proven, end to end, before any system-level adoption argument is worth having.
 
-Most teams miss this because they start from architecture diagrams. Start from observable behavior first.
-
-## Why This Matters
-
-This guide gets you from concept to evidence fast. Prove the trust and durability path before you spend time on system-level adoption arguments.
-
-## What You'll Prove
-
-- You can run a validator cluster locally.
-- You can submit and verify a signed write.
-- You can observe consensus and storage outcomes directly.
-
-## Next Action
-
-Do the 10-minute first win below, then go straight to `Consensus Model` for the mechanics.
+After the first win, [Consensus Model](/guide/consensus) explains the mechanics; the rest of the guide goes deeper from there.
 
 ## Who This Is For
 

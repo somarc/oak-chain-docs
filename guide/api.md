@@ -5,21 +5,9 @@ next: /guide/auth
 
 # API Reference
 
-Oak Chain has three HTTP layers that must not be conflated.
+Oak Chain has three HTTP layers that must not be conflated. Validator-native source routes (`jackrabbit-oak`) carry consensus truth and segment-level provenance. Edge-owned upstream routes (`oak-chain-edge-worker`) compose those into the canonical product contract. Local UI and diagnostic routes on the validator are allowed but are not product-contract authority — they're for operators reasoning about a specific validator, not for clients.
 
-## Why This Matters
-
-If you blur validator source routes, local-only routes, and edge-owned upstream routes, you will publish the wrong contract and build the wrong client.
-
-## What You'll Prove
-
-- You can identify which validator routes are governed source routes.
-- You can keep local UI and diagnostic surfaces out of upstream product contracts.
-- You can tell when a route exists on the validator but is not yet published upstream.
-
-## Next Action
-
-Start with `Published Specs`, then use the taxonomy below before wiring any browser, CLI, or automation client.
+If you publish a client against the wrong layer, you'll build something brittle: pointed at local diagnostics that change without notice, or pointed at upstream contracts that don't yet exist. Start with **Published Specs** below, then use the taxonomy before wiring any browser, CLI, or automation client.
 
 ## Contract Boundary
 

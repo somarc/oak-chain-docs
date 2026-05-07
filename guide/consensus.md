@@ -5,21 +5,11 @@ next: /guide/proposal-flow
 
 # Consensus Model
 
-Oak Chain uses **Aeron Cluster** for Raft-based distributed consensus.
+Oak Chain's consensus boundary sits between *signed write intent* and *persisted Oak segment store*. Every accepted write crosses this boundary; nothing else in the architecture replays the same log. **Aeron Cluster** (Raft over Aeron's kernel-bypass messaging) was chosen because the boundary has to be cheap enough to live in the AEM write path without dominating tail latency — and deterministic enough that mounted downstream Oak instances can trust the output without re-validating it.
 
-## Why This Matters
+The whole stack operates **below JCR**. Validators produce segments, not nodes; AEM-the-application sees normal Oak content through the mount, exactly as it would over any other NodeStore. Cryptographic provenance — Raft term, commit index, validator signature, payment proof — is segment-resident, surfaced for operators through `oak-segment-consensus` tooling and the validator's own observability routes, not as JCR properties.
 
-Consensus is the difference between a single-node demo and a system that can survive failures without corrupting shared state.
-
-## What You'll Prove
-
-- You understand leader, follower, and candidate behavior during normal operations and failover.
-- You can trace how a write moves from proposal to quorum commit.
-- You can reason about which consensus surfaces are source truth, which are local diagnosis, and which are upstream composition.
-
-## Next Action
-
-Read the role and write-path diagrams first, then query the source routes before you look at any local diagnostic or upstream views.
+The route hierarchy below distinguishes **source truth** (`/v1/consensus/*`, `/v1/ops/snapshots/*`) from **local diagnosis** (`/v1/aeron/*`) from **edge-composed upstream** (`/ops/v1/*`). Read the role and write-path diagrams first, then query source routes before reaching for local diagnostic or upstream views.
 
 ## Contract Boundary
 
@@ -41,6 +31,14 @@ Treat `/ops/v1/*` as the edge-owned remote contract built from source routes, no
 | Deterministic | Replay-based state machine |
 | Proven | Used in production at scale |
 | Failover | Sub-5-second leader election |
+
+**Kernel-bypass networking.** Aeron uses shared-memory IPC and userspace UDP polling, avoiding the syscall overhead that traditional TCP-based consensus implementations (etcd over gRPC, Zookeeper over TCP) incur per heartbeat and per replicated entry. At AEM-scale write volumes — content updates batched across an authoring session, asset ingestion bursts — this is the difference between "consensus is invisible to the author" and "every save round-trips through a kernel context switch."
+
+**Replay-based state machine.** Aeron Cluster commits an ordered log; followers don't receive cluster *state*, they receive cluster *commands* and execute them in identical order. The output is therefore deterministic by construction: given the same log, every validator's Oak segment store converges to byte-identical state. This is what makes any validator a trustworthy mount source — they're all equivalent.
+
+**Proven at scale.** Aeron came out of Real Logic's work in financial trading systems, where the failure mode for non-determinism is "your trade settles at a different price than your counterparty thinks." The same property — ordered, replicated, replayable command log — is what makes it appropriate for content authorization, where the failure mode is "your AEM author's signed write produces inconsistent committed state across the cluster."
+
+**Sub-5-second failover.** Election timeout default 1000 ms, heartbeat 200 ms. A leader failure blocks new proposals for the duration of the election; existing committed writes are unaffected. From the AEM writer's perspective this manifests as a brief write-path stall — not data loss, not split-brain.
 
 ## How It Works
 
@@ -106,6 +104,31 @@ public void onSessionMessage(ClientSession session,
 ```
 
 Given the same replicated log, validators converge on the same Oak segment-store state.
+
+## How Consensus Reaches Existing AEM Repositories
+
+Validators don't extend JCR — they live below it. The cluster's job ends at producing a **consensus-validated Oak segment store**. That store is then *mounted* into existing AEM repositories via Apache Jackrabbit Oak's `CompositeNodeStore` at the NodeStore layer, with **`oak-segment-gossip`** (currently served over `oak-segment-http`) as the protocol that gossips segments between clusters.
+
+```mermaid
+graph TB
+    subgraph aem[Existing AEM]
+      sling[Sling / JCR API]
+      composite[CompositeNodeStore]
+      local[Local Oak NodeStore]
+    end
+    subgraph cluster[Validator Cluster]
+      raft[Aeron Cluster - Raft]
+      seg[Consensus-validated Oak segment store]
+    end
+    sling --> composite
+    composite -->|standard paths| local
+    composite -->|mounted subtree| seg
+    raft -->|commits| seg
+```
+
+AEM-the-application sees nothing new. Sling resolves resources, JCR queries return nodes, indexes index — exactly as they would over any other Oak NodeStore. The cryptographic guarantees live one layer below, in segment metadata, surfaced for operators through `oak-segment-consensus` tooling and the validator's source-truth routes.
+
+This is the load-bearing claim of the integration model: an existing AEM deployment adopts Oak Chain by mounting a subtree, with **zero application-side change required** and **full segment-level provenance available to operators**. Validated empirically — multi-cluster configurations (3-node and 5-node Aeron clusters) compositely mount each other's segment stores via `oak-segment-gossip` and converge to identical observable state under load.
 
 ## Observation Order
 

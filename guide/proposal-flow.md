@@ -5,22 +5,9 @@ next: /guide/economics
 
 # Proposal Flow
 
-Oak Chain proposal handling is a staged pipeline, not a single queue.  
-Writes move through this path today, and deletes are designed to share the same ingress and queue semantics once chain-backed delete parity is complete.
+A write doesn't atomically appear in the Oak segment store. It moves through five stages — ingress, signature/payment validation, packing, Aeron commit, segment merge — each with its own queue, backpressure rule, and observability surface. Operators tuning throughput need precise stage boundaries; SREs diagnosing latency spikes need to know which stage owns which queue metric. Deletes are designed to share the same ingress and queue semantics once chain-backed delete parity ships.
 
-## Why This Matters
-
-When write throughput increases, knowing the exact stage boundaries is the fastest way to isolate failures and tune performance.
-
-## What You'll Prove
-
-- You can trace a proposal from ingress to deterministic commit.
-- You can identify where backpressure activates and why.
-- You can map queue metrics to concrete pipeline stages.
-
-## Next Action
-
-Walk the end-to-end pipeline once, then inspect `GET /v1/proposals/queue/stats` while submitting test traffic.
+The consensus commit step itself is documented in [Consensus Model](/guide/consensus); this page covers everything *around* that step. Walk the pipeline once, then inspect `GET /v1/proposals/queue/stats` while submitting test traffic.
 
 ## End-to-End Pipeline
 

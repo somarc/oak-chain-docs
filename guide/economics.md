@@ -5,21 +5,9 @@ next: /guide/paths
 
 # Economics and Release Model
 
-Oak Chain uses Ethereum payments for economic security. Every write is backed by real value.
+Pricing happens in two coupled places. The on-chain payment contract assigns one of three tiers to each proposal (Priority, Express, Standard); the off-chain adaptive packer decides when verified proposals leave the buffer for Aeron consensus. Tier determines packing priority — but the packer also adapts to validator queue depth, so observed cost-to-finality varies with cluster load even at constant tier.
 
-## Why This Matters
-
-Oak Chain prices writes through the payment contract and releases verified work through an adaptive packing buffer before Aeron consensus.
-
-## What You'll Prove
-
-- You understand the three payment classes exposed by the contract.
-- You understand how verified proposals are packed and released.
-- You know which fields matter in a chain-backed write request.
-
-## Next Action
-
-Read the pricing and release model below, then submit one write using the example request.
+This is economic *governance*, not speculation: the cost of writing is real, which means content not worth publishing economically doesn't get published, and write-and-abandon patterns get filtered at the contract layer rather than via access-control roles. The fields, contract surfaces, and packer behavior below are what an integrating client needs to set, observe, and predict that interaction.
 
 ## Payment Classes
 

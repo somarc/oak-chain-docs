@@ -5,21 +5,9 @@ next: /guide/streaming
 
 # Binary Storage
 
-Oak Chain stores large binaries in IPFS, with CID references in Oak. Validators store **CIDs only** (46 bytes), not the binaries themselves.
+Oak Chain validators store **CIDs only** — 46 bytes per binary, period. Actual binary bytes live in IPFS or author-controlled object storage; consensus replicates the content-addressed reference, not the asset. This is a deliberate split: keeping binaries out of segment-store consensus keeps validator memory lean, replication fast, and CID verification independent of any single delivery edge.
 
-## Why This Matters
-
-Binary handling drives cost, latency, and trust. Mixing binary blobs into consensus storage creates unnecessary load and weak operational clarity.
-
-## What You'll Prove
-
-- You can keep consensus state lean by storing CID references in Oak.
-- You can host binaries independently while preserving verifiable integrity.
-- You can serve media through edge infrastructure without losing provenance.
-
-## Next Action
-
-Follow the upload and retrieval flow below to publish one binary and verify its CID-backed integrity end-to-end.
+The truth-provenance-edge separation also means binary integrity stays verifiable end-to-end without relying on platform trust: any consumer can hash the bytes they fetched and compare against the CID stored in Oak. Follow the upload and retrieval flow below to publish one binary and verify its CID-backed integrity.
 
 ## The Truth → Provenance → Edge Flow
 

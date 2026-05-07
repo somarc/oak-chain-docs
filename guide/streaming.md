@@ -5,21 +5,9 @@ next: /segment-gc
 
 # Real-Time Streaming
 
-Oak Chain provides Server-Sent Events (SSE) for real-time content discovery.
+Oak Chain emits content events as Server-Sent Events. Polling for new content is wasted work — every poll either misses a write that happened in between, or fires when nothing has changed. SSE inverts the relationship: subscribers stay open and receive write/delete events as they're committed, with wallet-scoped filtering for tenant isolation. The event stream is the right primitive for cache invalidation, read-model rebuilds, and any UI that should reflect cluster state without lag.
 
-## Why This Matters
-
-Polling adds delay and cost. Streaming lets consumers react to new writes and deletes as they happen.
-
-## What You'll Prove
-
-- You can subscribe to live event feeds and decode event payloads.
-- You can filter streams for wallet-specific consumption.
-- You can wire event-driven updates into cache and read-model workflows.
-
-## Next Action
-
-Open one SSE stream now and confirm you can receive and parse at least one live content event.
+Open one SSE stream now and confirm you can receive and parse a live event.
 
 ## SSE Feed
 

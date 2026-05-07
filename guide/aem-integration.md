@@ -4,23 +4,11 @@ prev: /guide/
 
 # Integration Guide
 
-Integrate with Oak Chain's decentralized content repository. This guide covers architecture options, API access, and deployment considerations.
+Oak Chain's value as integration infrastructure depends on a single property: it adds without subtracting. Existing AEM-on-Oak deployments mount the validator cluster's segment store via `CompositeNodeStore` (the same composite-mount pattern used for cold standby), with `oak-segment-gossip` as the inter-cluster transport. JCR APIs continue resolving normally; Sling patterns remain intact; existing tooling — Composum, IDE plugins, monitoring, custom components — keeps working. The write path gets harder, not the development surface.
 
-> **Important Distinction**: Oak ≠ AEM. Oak is the open-source content repository. AEM is Adobe's product built on Oak. This project builds on Oak directly—AEM integration depends on Adobe's acceptance of custom Oak bundles.
+> **Important Distinction**: Oak ≠ AEM. Oak is the open-source content repository. AEM is Adobe's product built on Oak. This project builds on Oak directly — AEM integration depends on Adobe's acceptance of custom Oak bundles.
 
-## Why This Matters
-
-Integration choices determine whether you can adopt Oak Chain without replatforming existing authoring and delivery workflows.
-
-## What You'll Prove
-
-- You can pick the right integration path for your current stack.
-- You can keep JCR-centric authoring while adding validator-backed trust signals.
-- You can separate structured content truth from binary delivery concerns.
-
-## Next Action
-
-Read the integration path table below, then choose either Connector (AEM-first) or SDK (app-first) before moving to implementation.
+The integration path table below distinguishes the AEM-first path (Connector) from the app-first path (SDK). Read it once, choose the path that matches where you are today, and move to implementation.
 
 ## Overview
 

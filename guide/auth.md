@@ -5,21 +5,9 @@ next: /guide/testnet
 
 # Authentication
 
-Oak Chain uses Ethereum wallets for identity and authorization.
+Every accepted write carries a wallet signature over a canonical proposal payload. Validators verify the signature against the proposer's public key before consensus accepts the entry; downstream Oak mounts inherit the attribution because the signature reference is segment-resident — the trust boundary survives the round-trip into AEM and lives below JCR.
 
-## Why This Matters
-
-Wallet signatures are the trust boundary. Without a correct signing flow, writes cannot be attributed or accepted safely.
-
-## What You'll Prove
-
-- You can connect wallets across browser and mobile flows.
-- You can produce signatures that validators can verify.
-- You can attach auth artifacts to valid write proposals.
-
-## Next Action
-
-Set up wallet connection first, then wire signing, then test one `POST /v1/propose-write` request with a real signature.
+The signing surface is the same across browser and mobile clients; what differs is wallet provider integration. Set up wallet connection first, then wire signing, then test one `POST /v1/propose-write` request with a real signature.
 
 ## Overview
 
