@@ -25,8 +25,8 @@
   <text x="50" y="126" class="lane-title">Lane A: Client &amp; Experience Surfaces (Ingress / Consumption)</text>
 
   <rect class="box" x="60" y="145" width="220" height="96" fill="#a5d8ff" stroke="#1971c2"/>
-  <text x="170" y="182" text-anchor="middle" class="label">EDS Operations Dashboard</text>
-  <text x="170" y="203" text-anchor="middle" class="sublabel">oak-chain-dashboard-eds</text>
+  <text x="170" y="182" text-anchor="middle" class="label">Validator Ops UI</text>
+  <text x="170" y="203" text-anchor="middle" class="sublabel">/dashboard, /explorer, /console</text>
   <text x="170" y="222" text-anchor="middle" class="sublabel">ops telemetry + queue status</text>
 
   <rect class="box" x="310" y="145" width="260" height="96" fill="#a5d8ff" stroke="#1971c2"/>

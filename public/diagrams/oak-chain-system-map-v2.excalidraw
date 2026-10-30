@@ -99,14 +99,14 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "EDS Operations Dashboard\n(oak-chain-dashboard-eds)",
+      "text": "Validator Ops UI\n(/dashboard, /explorer)",
       "fontSize": 16,
       "fontFamily": 1,
       "textAlign": "center",
       "verticalAlign": "middle",
       "baseline": 14,
       "containerId": "eds-ops",
-      "originalText": "EDS Operations Dashboard\n(oak-chain-dashboard-eds)",
+      "originalText": "Validator Ops UI\n(/dashboard, /explorer)",
       "lineHeight": 1.25
     },
     {
