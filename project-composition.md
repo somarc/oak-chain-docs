@@ -66,11 +66,14 @@ These routes are the direct runtime contract emitted by `jackrabbit-oak`.
 /v1/ops/snapshots/{health,runtime,storage,cluster,replication,queue}
 /v1/proposals/queue/stats
 /v1/proposals/release-flow
-/v1/proposals/epochs
+/v1/settlement/proposals/{proposalId}
+/v1/settlement/transactions/{transactionHash}
 /v1/explorer/summary
 /v1/explorer/release-flow
 /v1/explorer/proposals/{proposalId}
 /v1/explorer/wallets/{walletAddress}
+/v1/explorer/content/nav
+/v1/explorer/content/clusters/{clusterId}/{tree,node,provenance}
 /v1/config/osgi*
 /v1/events/{recent,stats}
 /v1/blockchain/config
@@ -82,8 +85,6 @@ These routes are the direct runtime contract emitted by `jackrabbit-oak`.
 
 `/v1/index` is the live local taxonomy feed for this surface, not the canonical publication artifact.
 
-`/v1/index` currently misclassifies `/v1/gc/estimate` and `/v1/proposals/epochs` as `internal`, even though runtime handlers emit governed contract versions and the edge worker consumes them as source routes.
-
 ### 6) Local UI, Diagnostic, and Internal Validator Surfaces
 
 Local UI surfaces:
@@ -93,7 +94,7 @@ Local UI surfaces:
 /dashboard
 /api-browser
 /explorer
-/chat
+/console/configMgr
 ```
 
 Local diagnostic surfaces:
@@ -111,7 +112,7 @@ Local diagnostic surfaces:
 /v1/ops/events/stream
 ```
 
-Internal and compatibility surfaces:
+Internal surfaces:
 
 ```text
 /v1/propose-write
@@ -119,18 +120,13 @@ Internal and compatibility surfaces:
 /v1/binary/*
 /v1/register-client
 /v1/peers
-/v1/ngrok-url
 /v1/head
-/v1/follower/head-update
 /v1/ops/operations/{operationId}
 /v1/gc/account/*
 /v1/propose-gc
 /v1/gc/execute
 /v1/gc/vote
 /v1/gc/trigger
-/v1/explorer/epochs
-/api/mock/*
-/v1/chat
 ```
 
 These routes are valid parts of the runtime, but they are not the canonical non-local product contract.

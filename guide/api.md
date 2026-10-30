@@ -68,11 +68,16 @@ These are the governed validator-native routes that runtime code emits with stab
 /v1/ops/snapshots/queue
 /v1/proposals/queue/stats
 /v1/proposals/release-flow
-/v1/proposals/epochs
+/v1/settlement/proposals/{proposalId}
+/v1/settlement/transactions/{transactionHash}
 /v1/explorer/summary
 /v1/explorer/release-flow
 /v1/explorer/proposals/{proposalId}
 /v1/explorer/wallets/{walletAddress}
+/v1/explorer/content/nav
+/v1/explorer/content/clusters/{clusterId}/tree
+/v1/explorer/content/clusters/{clusterId}/node
+/v1/explorer/content/clusters/{clusterId}/provenance
 /v1/config/osgi
 /v1/config/osgi/schema
 /v1/config/osgi/sources
@@ -89,7 +94,7 @@ These are the governed validator-native routes that runtime code emits with stab
 /v1/fragmentation/top
 ```
 
-`/v1/index` currently misclassifies `/v1/gc/estimate` and `/v1/proposals/epochs` as `internal`, but the handlers emit `gc.estimate.v1` and `proposal.epoch-overlay.v1`, and `oak-chain-edge-worker` consumes both as governed source routes.
+This list matches the `source` entries that `/v1/index` reports on `jackrabbit-oak` trunk `91d5f889fc` (2026-10-30).
 
 ### `local-ui`
 
@@ -100,7 +105,7 @@ These routes are validator-local browser surfaces for on-box operators.
 /dashboard
 /api-browser
 /explorer
-/chat
+/console/configMgr
 ```
 
 ### `local-diagnostic`
@@ -139,7 +144,7 @@ These routes expose useful local detail, but they are not canonical upstream pro
 
 ### `internal`
 
-These routes are mutation, registration, compatibility, or test surfaces.
+These routes are mutation, registration, and on-box query surfaces.
 
 ```text
 /v1/propose-write
@@ -153,9 +158,7 @@ These routes are mutation, registration, compatibility, or test surfaces.
 /v1/wallets/content
 /v1/register-client
 /v1/peers
-/v1/ngrok-url
 /v1/head
-/v1/follower/head-update
 /v1/ops/operations/{operationId}
 /v1/propose-gc
 /v1/gc/execute
@@ -165,14 +168,7 @@ These routes are mutation, registration, compatibility, or test surfaces.
 /v1/gc/account/{walletAddress}/pay
 /v1/gc/account/{walletAddress}/set-limit
 /v1/gc/account/{walletAddress}/execute-pending
-/v1/explorer/epochs
-/v1/chat
-/api/mock/advance-epoch
-/api/mock/set-epoch-offset
-/api/mock/epoch-status
 ```
-
-`/v1/explorer/epochs` is a deprecated compatibility route that points readers to `/v1/explorer/release-flow`.
 
 ## Canonical Upstream `/ops/v1/*`
 
@@ -225,7 +221,7 @@ The current edge worker publishes the following upstream contract today.
 
 Every upstream response is wrapped by the edge adapter in a top-level envelope with `version`, `generatedAt`, `clusterId`, and `data`.
 
-Raw validator-local routes such as `/v1/aeron/*`, `/health/deep`, `/api/*`, `/metrics`, `/journal.log`, `/manifest`, `/segments/*`, `/dashboard`, `/api-browser`, `/explorer`, `/chat`, and `/v1/index` are not canonical upstream product contracts.
+Raw validator-local routes such as `/v1/aeron/*`, `/health/deep`, `/api/*`, `/metrics`, `/journal.log`, `/manifest`, `/segments/*`, `/dashboard`, `/api-browser`, `/explorer`, `/console/configMgr`, and `/v1/index` are not canonical upstream product contracts.
 
 ## Recommended Query Order
 
