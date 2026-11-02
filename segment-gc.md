@@ -208,26 +208,15 @@ This creates a **sustainable economic model** where:
 - Enforces `writesBlocked` when executed debt exceeds limit
 - Logs blocked entities and debt conversion activity
 
-Proposal lifecycle (`/v1/propose-gc`, `/v1/gc/vote`, `/v1/gc/execute`) is handled separately by `GCProposalManager`.
-
 ---
 
 ## Monitoring GC (API-First)
 
 Oak Chain validators are operated through HTTP APIs and logs. Do not rely on AEM/Felix/JMX consoles.
 
-### Primary GC/Fragmentation APIs
+### Primary GC APIs
 
-- `GET /v1/gc/status`
-- `GET /v1/gc/estimate?wallet=0x...`
-- `GET /v1/gc/account/{wallet}`
-- `POST /v1/propose-gc`
-- `POST /v1/gc/execute`
-- `POST /v1/gc/trigger`
-- `GET /v1/fragmentation/metrics`
-- `GET /v1/fragmentation/metrics/{wallet}`
-- `GET /v1/fragmentation/top`
-- `GET /v1/compaction/proposals`
+- `GET /v1/gc/status` (segment and binary GC state, `contractVersion` `gc.status.v2`)
 - `GET /v1/proposals/queue/stats` (to confirm finalization/drain state before and after GC)
 
 ### Representative Log Messages

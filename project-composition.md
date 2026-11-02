@@ -69,7 +69,6 @@ These routes are the direct runtime contract emitted by `jackrabbit-oak`.
 /v1/settlement/proposals/{proposalId}
 /v1/settlement/transactions/{transactionHash}
 /v1/explorer/summary
-/v1/explorer/release-flow
 /v1/explorer/proposals/{proposalId}
 /v1/explorer/wallets/{walletAddress}
 /v1/explorer/content/nav
@@ -78,9 +77,6 @@ These routes are the direct runtime contract emitted by `jackrabbit-oak`.
 /v1/events/{recent,stats}
 /v1/blockchain/config
 /v1/gc/status
-/v1/gc/estimate
-/v1/compaction/proposals
-/v1/fragmentation/*
 ```
 
 `/v1/index` is the live local taxonomy feed for this surface, not the canonical publication artifact.
@@ -122,11 +118,6 @@ Internal surfaces:
 /v1/peers
 /v1/head
 /v1/ops/operations/{operationId}
-/v1/gc/account/*
-/v1/propose-gc
-/v1/gc/execute
-/v1/gc/vote
-/v1/gc/trigger
 ```
 
 These routes are valid parts of the runtime, but they are not the canonical non-local product contract.
@@ -151,14 +142,10 @@ Current upstream publication includes:
 /ops/v1/events/{recent,stats}
 /ops/v1/transactions/{summary,{transactionId}}
 /ops/v1/{finality,tarmk,tar-chain,blockchain/config}
-/ops/v1/gc/{status,estimate}
-/ops/v1/compaction/proposals
-/ops/v1/fragmentation/metrics
-/ops/v1/fragmentation/metrics/{walletAddress}
-/ops/v1/fragmentation/top
+/ops/v1/gc/status
 ```
 
-The current target explorer and fragmentation source routes are now published upstream.
+The current target explorer source routes are now published upstream.
 
 Any future source route gap should be treated as edge publication debt, not as a reason to bind remote clients directly to validator URLs.
 

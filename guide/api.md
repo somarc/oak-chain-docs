@@ -71,7 +71,6 @@ These are the governed validator-native routes that runtime code emits with stab
 /v1/settlement/proposals/{proposalId}
 /v1/settlement/transactions/{transactionHash}
 /v1/explorer/summary
-/v1/explorer/release-flow
 /v1/explorer/proposals/{proposalId}
 /v1/explorer/wallets/{walletAddress}
 /v1/explorer/content/nav
@@ -87,14 +86,9 @@ These are the governed validator-native routes that runtime code emits with stab
 /v1/events/stats
 /v1/blockchain/config
 /v1/gc/status
-/v1/gc/estimate
-/v1/compaction/proposals
-/v1/fragmentation/metrics
-/v1/fragmentation/metrics/{walletAddress}
-/v1/fragmentation/top
 ```
 
-This list matches the `source` entries that `/v1/index` reports on `jackrabbit-oak` trunk `91d5f889fc` (2026-10-30).
+This list matches the `source` entries that `/v1/index` reports on `jackrabbit-oak` trunk `83ec001420` (2026-11-02).
 
 ### `local-ui`
 
@@ -119,21 +113,17 @@ These routes expose useful local detail, but they are not canonical upstream pro
 /health/deep
 /health/cluster
 /metrics
-/api/metrics
 /journal.log
 /manifest
 /gc.log
 /segments/*
 /api/explore
-/api/segments/recent
-/api/segments/tars
 /api/blob/{blobId}
 /api/cid/{oakBlobId}
 /api/cid/reverse/{cid}
 /api/cid/stats
 /api/cid/gateway/{oakBlobId}
 /v1/aeron/cluster-state
-/v1/aeron/validator-identities
 /v1/aeron/raft-metrics
 /v1/aeron/node-status
 /v1/aeron/leadership-history
@@ -151,23 +141,15 @@ These routes are mutation, registration, and on-box query surfaces.
 /v1/propose-delete
 /v1/proposals/pending/count
 /v1/proposals/{proposalId}/status
-/v1/binary/declare-intent
-/v1/binary/check-intent/{token}
-/v1/binary/complete-upload
 /v1/wallets/stats
 /v1/wallets/content
 /v1/register-client
 /v1/peers
 /v1/head
 /v1/ops/operations/{operationId}
-/v1/propose-gc
-/v1/gc/execute
-/v1/gc/vote
-/v1/gc/trigger
-/v1/gc/account/{walletAddress}
-/v1/gc/account/{walletAddress}/pay
-/v1/gc/account/{walletAddress}/set-limit
-/v1/gc/account/{walletAddress}/execute-pending
+/v1/binary/download-url/{blobId}
+/v1/ops/ipfs/health
+/v1/ops/ipfs/verify
 ```
 
 ## Canonical Upstream `/ops/v1/*`
@@ -212,11 +194,6 @@ The current edge worker publishes the following upstream contract today.
 /ops/v1/tar-chain
 /ops/v1/blockchain/config
 /ops/v1/gc/status
-/ops/v1/gc/estimate
-/ops/v1/compaction/proposals
-/ops/v1/fragmentation/metrics/{walletAddress}
-/ops/v1/fragmentation/metrics
-/ops/v1/fragmentation/top
 ```
 
 Every upstream response is wrapped by the edge adapter in a top-level envelope with `version`, `generatedAt`, `clusterId`, and `data`.

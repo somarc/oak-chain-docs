@@ -33,7 +33,7 @@ tags:
   - name: Storage
     description: Storage and TAR growth views.
   - name: GC
-    description: GC and fragmentation publication.
+    description: Segment and binary GC status publication.
   - name: Transactions
     description: Transaction summaries and detail.
 components:
@@ -676,91 +676,6 @@ paths:
       tags: [GC]
       summary: GC status publication.
       operationId: getOpsGcStatus
-      responses:
-        '200':
-          $ref: '#/components/responses/OpsOk'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '502':
-          $ref: '#/components/responses/UpstreamUnavailable'
-  /ops/v1/gc/estimate:
-    get:
-      tags: [GC]
-      summary: GC estimate publication.
-      operationId: getOpsGcEstimate
-      responses:
-        '200':
-          $ref: '#/components/responses/OpsOk'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '502':
-          $ref: '#/components/responses/UpstreamUnavailable'
-  /ops/v1/compaction/proposals:
-    get:
-      tags: [GC]
-      summary: Compaction proposal publication.
-      operationId: getOpsCompactionProposals
-      responses:
-        '200':
-          $ref: '#/components/responses/OpsOk'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '502':
-          $ref: '#/components/responses/UpstreamUnavailable'
-  /ops/v1/fragmentation/metrics:
-    get:
-      tags: [GC]
-      summary: Fragmentation metrics publication.
-      operationId: getOpsFragmentationMetrics
-      responses:
-        '200':
-          $ref: '#/components/responses/OpsOk'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '502':
-          $ref: '#/components/responses/UpstreamUnavailable'
-  /ops/v1/fragmentation/metrics/{walletAddress}:
-    get:
-      tags: [GC]
-      summary: Fragmentation metrics publication for one wallet.
-      operationId: getOpsFragmentationMetricsByWallet
-      parameters:
-        - name: walletAddress
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          $ref: '#/components/responses/OpsOk'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        '502':
-          $ref: '#/components/responses/UpstreamUnavailable'
-  /ops/v1/fragmentation/top:
-    get:
-      tags: [GC]
-      summary: Top fragmented wallets publication.
-      operationId: getOpsFragmentationTop
-      parameters:
-        - name: limit
-          in: query
-          required: false
-          schema:
-            type: integer
-            minimum: 1
       responses:
         '200':
           $ref: '#/components/responses/OpsOk'

@@ -7,7 +7,7 @@ info:
     This spec documents the governed validator-native routes that upstream composition may consume.
     It excludes local UI, local-diagnostic, and internal mutation routes.
 
-    The live validator manifest remains `/v1/index`; its `source` entries match the paths in this spec as of `jackrabbit-oak` trunk `b67934cb2d` (2026-11-02).
+    The live validator manifest remains `/v1/index`; its `source` entries match the paths in this spec as of `jackrabbit-oak` trunk `83ec001420` (2026-11-02).
   license:
     name: Apache-2.0
     url: https://www.apache.org/licenses/LICENSE-2.0
@@ -27,6 +27,8 @@ tags:
     description: Governed OSGi and blockchain configuration routes.
   - name: Events
     description: Event history and counters.
+  - name: GC
+    description: Segment and binary garbage collection state.
 components:
   schemas:
     FlexibleObject:
@@ -75,6 +77,110 @@ components:
       additionalProperties: false
     SourceError:
       type: object
+      additionalProperties: true
+    GcStatus:
+      type: object
+      description: |
+        Segment (revision) GC and binary GC state. `segment` or `binary` is null when that collector is not wired on this validator.
+      required:
+        - contractVersion
+        - segment
+        - binary
+      properties:
+        contractVersion:
+          type: string
+          const: gc.status.v2
+        segment:
+          description: Revision GC configuration, member schedule slot, generation, current run, and last and next tail/full runs.
+          type:
+            - object
+            - 'null'
+          properties:
+            enabled:
+              type: boolean
+            retainedGenerations:
+              type: integer
+            tailIntervalMs:
+              type: integer
+              format: int64
+            fullIntervalMs:
+              type: integer
+              format: int64
+            forceTimeoutSeconds:
+              type: integer
+            estimationSizeDeltaBytes:
+              type: integer
+              format: int64
+            memoryThresholdPercent:
+              type: integer
+            readerWindowMs:
+              type: integer
+              format: int64
+            memberIndex:
+              type: integer
+            memberCount:
+              type: integer
+            memberOffsetMs:
+              type: integer
+              format: int64
+            generation:
+              $ref: '#/components/schemas/FlexibleObject'
+            running:
+              description: Type of the run in progress (tail or full), or null when idle.
+              type:
+                - string
+                - 'null'
+            oakStatus:
+              type:
+                - string
+                - 'null'
+            lastRun:
+              description: Last tail and full runs (type, startedAt, finishedAt, outcome, reclaimedBytes, sizeBefore, sizeAfter, reason or error); each null when none has run.
+              $ref: '#/components/schemas/FlexibleObject'
+            nextRun:
+              description: Next scheduled tail and full run times.
+              $ref: '#/components/schemas/FlexibleObject'
+          additionalProperties: true
+        binary:
+          description: Binary GC configuration, last mark and release, and delete counters.
+          type:
+            - object
+            - 'null'
+          properties:
+            enabled:
+              type: boolean
+            intervalMs:
+              type: integer
+              format: int64
+            graceMs:
+              type: integer
+              format: int64
+            deleteDelayMs:
+              type: integer
+              format: int64
+            unpinOnDelete:
+              type: boolean
+            nextMarkAt:
+              type:
+                - integer
+                - 'null'
+              format: int64
+            lastMark:
+              description: Last mark phase (at, markedAtPosition, references, candidates, proposed, error), or null.
+              type:
+                - object
+                - 'null'
+              additionalProperties: true
+            lastRelease:
+              description: Last committed release (at, position, markedAtPosition, released, skipped), or null.
+              type:
+                - object
+                - 'null'
+              additionalProperties: true
+            deletes:
+              description: Delete counters (ok, failed, pending, skippedRecent, skippedReferenced, absent).
+              $ref: '#/components/schemas/FlexibleObject'
+          additionalProperties: true
       additionalProperties: true
   securitySchemes:
     ValidatorBearer:
@@ -515,4 +621,18 @@ paths:
         '401':
           $ref: '#/components/responses/SourceError'
         '503':
+          $ref: '#/components/responses/SourceError'
+  /v1/gc/status:
+    get:
+      tags: [GC]
+      summary: Segment and binary GC state.
+      operationId: getValidatorGcStatus
+      responses:
+        '200':
+          description: Segment and binary GC state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GcStatus'
+        '401':
           $ref: '#/components/responses/SourceError'
