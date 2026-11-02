@@ -7,7 +7,7 @@ info:
     This spec documents the governed validator-native routes that upstream composition may consume.
     It excludes local UI, local-diagnostic, and internal mutation routes.
 
-    The live validator manifest remains `/v1/index`; its `source` entries match the paths in this spec as of `jackrabbit-oak` trunk `91d5f889fc` (2026-10-30).
+    The live validator manifest remains `/v1/index`; its `source` entries match the paths in this spec as of `jackrabbit-oak` trunk `b67934cb2d` (2026-11-02).
   license:
     name: Apache-2.0
     url: https://www.apache.org/licenses/LICENSE-2.0
@@ -27,10 +27,6 @@ tags:
     description: Governed OSGi and blockchain configuration routes.
   - name: Events
     description: Event history and counters.
-  - name: GC
-    description: GC and compaction contracts.
-  - name: Fragmentation
-    description: Fragmentation metrics contracts.
 components:
   schemas:
     FlexibleObject:
@@ -297,18 +293,6 @@ paths:
           $ref: '#/components/responses/SourceError'
         '503':
           $ref: '#/components/responses/SourceError'
-  /v1/explorer/release-flow:
-    get:
-      tags: [Explorer]
-      summary: Explorer release-flow contract.
-      operationId: getValidatorExplorerReleaseFlow
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
   /v1/explorer/proposals/{proposalId}:
     get:
       tags: [Explorer]
@@ -525,105 +509,6 @@ paths:
       tags: [Configuration]
       summary: Effective blockchain mode and network contract.
       operationId: getValidatorBlockchainConfig
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
-  /v1/gc/status:
-    get:
-      tags: [GC]
-      summary: GC status contract.
-      operationId: getValidatorGcStatus
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
-  /v1/gc/estimate:
-    get:
-      tags: [GC]
-      summary: GC estimate contract.
-      description: Governed source route consumed by `oak-chain-edge-worker`.
-      operationId: getValidatorGcEstimate
-      parameters:
-        - name: revision
-          in: query
-          required: false
-          description: Optional target revision instead of HEAD.
-          schema:
-            type: string
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '400':
-          $ref: '#/components/responses/SourceError'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
-  /v1/compaction/proposals:
-    get:
-      tags: [GC]
-      summary: Compaction proposal contract.
-      operationId: getValidatorCompactionProposals
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
-  /v1/fragmentation/metrics:
-    get:
-      tags: [Fragmentation]
-      summary: Fragmentation metrics.
-      operationId: getValidatorFragmentationMetrics
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
-  /v1/fragmentation/metrics/{walletAddress}:
-    get:
-      tags: [Fragmentation]
-      summary: Fragmentation metrics for one wallet.
-      description: Governed validator source route that is not yet published upstream by `oak-chain-edge-worker`.
-      operationId: getValidatorFragmentationMetricsByWallet
-      parameters:
-        - name: walletAddress
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '404':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
-  /v1/fragmentation/top:
-    get:
-      tags: [Fragmentation]
-      summary: Top fragmented wallets.
-      description: Governed validator source route that is not yet published upstream by `oak-chain-edge-worker`.
-      operationId: getValidatorFragmentationTop
-      parameters:
-        - name: limit
-          in: query
-          required: false
-          schema:
-            type: integer
-            minimum: 1
       responses:
         '200':
           $ref: '#/components/responses/ContractedOk'

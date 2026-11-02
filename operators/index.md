@@ -222,10 +222,9 @@ oak_chain_storage_bytes 1073741824
 ### Grafana Dashboard
 
 Published Grafana dashboards have not yet been re-homed into `oak-chain-infra`.
-For now, use the script-based monitoring surfaces in:
-
-- `modes/mock/validators/monitoring/`
-- `modes/sepolia/validators/monitoring/`
+For now, use the script-based monitoring surfaces in
+`modes/mock/validators/monitoring/`. Sepolia has no monitoring directory of its
+own; it shares these scripts (see `modes/sepolia/validators/README.md`).
 
 See the [infrastructure repo](https://github.com/somarc/oak-chain-infra) for the current operational layout.
 
