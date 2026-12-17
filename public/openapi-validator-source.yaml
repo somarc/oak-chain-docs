@@ -7,7 +7,11 @@ info:
     This spec documents the governed validator-native routes that upstream composition may consume.
     It excludes local UI, local-diagnostic, and internal mutation routes.
 
-    The live validator manifest remains `/v1/index`; its `source` entries match the paths in this spec as of `jackrabbit-oak` trunk `83ec001420` (2026-11-02).
+    The live validator manifest remains `/v1/index`; its `source` entries match the paths in this spec after the step B API surface change (somarc/jackrabbit-oak#32).
+
+    Every route in this spec requires the validator bearer token when `OAK_VALIDATOR_AUTH_TOKEN` is configured. Only `GET /health` and `GET /health/local` (local diagnostic, not in this spec) answer without a token.
+
+    Step B removed `GET /v1/explorer/proposals/{proposalId}`. Use `GET /v1/proposals/{proposalId}/status` (same fields, no explorer envelope).
   license:
     name: Apache-2.0
     url: https://www.apache.org/licenses/LICENSE-2.0
@@ -221,7 +225,6 @@ components:
           schema:
             $ref: '#/components/schemas/SourceError'
 security:
-  - {}
   - ValidatorBearer: []
 paths:
   /v1/consensus/leader:
@@ -252,33 +255,39 @@ paths:
     get:
       tags: [Ops Snapshots]
       summary: Governed health snapshot.
-      description: Public source snapshot that bypasses validator token auth.
+      description: Requires the validator token (no longer public). Its `data` includes `hasQuorum` and `sharding`, which `GET /health` no longer carries. Replaces `GET /health/cluster`.
       operationId: getValidatorOpsHealthSnapshot
       responses:
         '200':
           $ref: '#/components/responses/SnapshotOk'
+        '401':
+          $ref: '#/components/responses/SourceError'
         '503':
           $ref: '#/components/responses/SourceError'
   /v1/ops/snapshots/runtime:
     get:
       tags: [Ops Snapshots]
       summary: Governed runtime snapshot.
-      description: Public source snapshot that bypasses validator token auth.
+      description: Requires the validator token (no longer public). With the storage snapshot, replaces `GET /health/deep`.
       operationId: getValidatorOpsRuntimeSnapshot
       responses:
         '200':
           $ref: '#/components/responses/SnapshotOk'
+        '401':
+          $ref: '#/components/responses/SourceError'
         '503':
           $ref: '#/components/responses/SourceError'
   /v1/ops/snapshots/storage:
     get:
       tags: [Ops Snapshots]
       summary: Governed storage snapshot.
-      description: Public source snapshot that bypasses validator token auth.
+      description: Requires the validator token (no longer public). `data.fileStore.latestHead` replaces `GET /v1/head`. With the runtime snapshot, replaces `GET /health/deep`.
       operationId: getValidatorOpsStorageSnapshot
       responses:
         '200':
           $ref: '#/components/responses/SnapshotOk'
+        '401':
+          $ref: '#/components/responses/SourceError'
         '503':
           $ref: '#/components/responses/SourceError'
   /v1/ops/snapshots/cluster:
@@ -309,6 +318,8 @@ paths:
     get:
       tags: [Ops Snapshots]
       summary: Governed queue snapshot.
+      description: >-
+        `data` carries the queue stats, including `pendingCount`. `backpressureStats` is removed. Read the structured fields `backpressurePendingCount`, `backpressureMaxPending`, `backpressureActive`, `backpressureSentCount` and `backpressureAckedCount`. `pendingEpochStats` is never emitted.
       operationId: getValidatorOpsQueueSnapshot
       responses:
         '200':
@@ -321,6 +332,8 @@ paths:
     get:
       tags: [Consensus]
       summary: Queue and finality counters.
+      description: >-
+        Raw, uncached. `pendingCount` replaces `GET /v1/proposals/pending/count`. `backpressureStats` is removed. Read the structured fields `backpressurePendingCount`, `backpressureMaxPending`, `backpressureActive`, `backpressureSentCount` and `backpressureAckedCount`. `pendingEpochStats` is never emitted.
       operationId: getValidatorProposalQueueStats
       responses:
         '200':
@@ -391,6 +404,8 @@ paths:
     get:
       tags: [Explorer]
       summary: Explorer summary contract.
+      description: >-
+        `queue.raw` is removed; `queue.compact` stays. `queue.compact` has no `backpressureStats`.
       operationId: getValidatorExplorerSummary
       responses:
         '200':
@@ -399,32 +414,13 @@ paths:
           $ref: '#/components/responses/SourceError'
         '503':
           $ref: '#/components/responses/SourceError'
-  /v1/explorer/proposals/{proposalId}:
-    get:
-      tags: [Explorer]
-      summary: Explorer proposal detail.
-      description: Governed validator source route that is not yet published upstream by `oak-chain-edge-worker`.
-      operationId: getValidatorExplorerProposalDetail
-      parameters:
-        - name: proposalId
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '400':
-          $ref: '#/components/responses/SourceError'
-        '404':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
   /v1/explorer/wallets/{walletAddress}:
     get:
       tags: [Explorer]
       summary: Explorer wallet detail.
-      description: Governed validator source route that is not yet published upstream by `oak-chain-edge-worker`.
+      description: >-
+        Governed validator source route that is not yet published upstream by `oak-chain-edge-worker`.
+        `meta` replaces `GET /v1/wallets/stats` for one wallet.
       operationId: getValidatorExplorerWalletDetail
       parameters:
         - name: walletAddress
@@ -436,6 +432,8 @@ paths:
         '200':
           $ref: '#/components/responses/ContractedOk'
         '400':
+          $ref: '#/components/responses/SourceError'
+        '401':
           $ref: '#/components/responses/SourceError'
         '404':
           $ref: '#/components/responses/SourceError'

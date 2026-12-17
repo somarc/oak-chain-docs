@@ -511,7 +511,7 @@ function initValidatorAuthFlow() {
   addNode('p256', 'CONSENSUS', 400, 180, { label: 'P-256 Signature', description: 'Signed challenge' })
   addNode('verify', 'VALIDATOR', 560, 180, { label: 'Verify', description: 'Server validates signature' })
   addNode('wallet', 'WALLET', 560, 80, { label: 'Derived Wallet', description: 'P-256 pubkey → ETH address' })
-  addNode('dashboard', 'CONTENT', 700, 180, { label: 'Dashboard', description: 'Authenticated access' })
+  addNode('validatorUi', 'CONTENT', 700, 180, { label: 'Validator UI', description: 'Authenticated access at /' })
   
   addEdge('operator', 'passkey', 'CONTROL', { label: 'authenticate' })
   addEdge('passkey', 'challenge', 'DATA', { label: 'receive' })
@@ -519,7 +519,7 @@ function initValidatorAuthFlow() {
   addEdge('challenge', 'p256', 'CONTROL', { label: 'include' })
   addEdge('p256', 'verify', 'DATA', { label: 'submit' })
   addEdge('verify', 'wallet', 'ASYNC', { label: 'derive' })
-  addEdge('verify', 'dashboard', 'CONTROL', { label: 'grant' })
+  addEdge('verify', 'validatorUi', 'CONTROL', { label: 'grant' })
 }
 
 function initTwoModelsFlow() {
@@ -767,7 +767,7 @@ async function playAnimation() {
       [{ from: 'challenge', to: 'p256', color: '#8C8DFC' }],
       [{ from: 'p256', to: 'verify', color: '#627EEA' }],
       [{ from: 'verify', to: 'wallet', color: '#65c2cb' }],
-      [{ from: 'verify', to: 'dashboard', color: '#4ade80' }],
+      [{ from: 'verify', to: 'validatorUi', color: '#4ade80' }],
     ],
     'two-models': [
       [{ from: 'eds', to: 'validators1', color: '#00c7b7' }],

@@ -45,12 +45,14 @@ Best for:
 Use when you need discoverability by wallet.
 
 - `GET /v1/wallets/content?wallet=0x...&page=&pageSize=`
-- `GET /v1/wallets/stats?wallet=0x...`
+- `GET /v1/explorer/wallets/{walletAddress}` (per-wallet stats in `meta`)
 
 ```bash
 curl -s "http://127.0.0.1:8090/v1/wallets/content?wallet=0x742d35Cc6634c0532925a3b844bc9e7595f0beb&page=0&pageSize=50" | jq .
-curl -s "http://127.0.0.1:8090/v1/wallets/stats?wallet=0x742d35Cc6634c0532925a3b844bc9e7595f0beb" | jq .
+curl -s "http://127.0.0.1:8090/v1/explorer/wallets/0x742d35Cc6634c0532925a3b844bc9e7595f0beb" | jq .meta
 ```
+
+`GET /v1/wallets/stats` is removed. The all-wallets listing it offered has no replacement.
 
 Best for:
 - listing and pagination
@@ -96,7 +98,7 @@ Recommended upstream pipeline:
 
 2. **Canonical fetch**
 - Resolve affected paths with `GET /api/explore`
-- Pull wallet-scoped context from `/v1/wallets/content` and `/v1/wallets/stats`
+- Pull wallet-scoped context from `/v1/wallets/content` and `/v1/explorer/wallets/{walletAddress}`
 
 3. **Read-model indexing**
 - Build indexes/materialized views by wallet namespace and content type
