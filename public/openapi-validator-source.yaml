@@ -518,59 +518,16 @@ paths:
           $ref: '#/components/responses/SourceError'
         '404':
           $ref: '#/components/responses/SourceError'
-  /v1/config/osgi:
+  /v1/config:
     get:
       tags: [Configuration]
-      summary: Effective OSGi values.
-      operationId: getValidatorConfigOsgi
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
-  /v1/config/osgi/schema:
-    get:
-      tags: [Configuration]
-      summary: OSGi metadata schema.
-      operationId: getValidatorConfigOsgiSchema
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
-  /v1/config/osgi/sources:
-    get:
-      tags: [Configuration]
-      summary: OSGi source provenance.
-      operationId: getValidatorConfigOsgiSources
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
-  /v1/config/osgi/coverage:
-    get:
-      tags: [Configuration]
-      summary: OSGi coverage and gaps.
-      operationId: getValidatorConfigOsgiCoverage
-      responses:
-        '200':
-          $ref: '#/components/responses/ContractedOk'
-        '401':
-          $ref: '#/components/responses/SourceError'
-        '503':
-          $ref: '#/components/responses/SourceError'
-  /v1/config/osgi/delta:
-    get:
-      tags: [Configuration]
-      summary: OSGi delta from defaults.
-      operationId: getValidatorConfigOsgiDelta
+      summary: Effective configuration per PID.
+      description: >-
+        Contract `config.v1`. Every PID with its properties: type, default, effective value (credentials show
+        only `configured`), source (`file`, `env`, `secret` or `default`) and whether it differs from the
+        default, plus the JVM options that stay outside it. Values come from `<PID>.cfg.json` files read at
+        startup; changes apply on restart.
+      operationId: getValidatorConfig
       responses:
         '200':
           $ref: '#/components/responses/ContractedOk'

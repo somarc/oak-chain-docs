@@ -73,7 +73,7 @@ These routes are the direct runtime contract emitted by `jackrabbit-oak`.
 /v1/explorer/wallets/{walletAddress}
 /v1/explorer/content/nav
 /v1/explorer/content/clusters/{clusterId}/{tree,node,provenance}
-/v1/config/osgi*
+/v1/config
 /v1/events/{recent,stats}
 /v1/blockchain/config
 /v1/gc/status
@@ -138,7 +138,7 @@ Current upstream publication includes:
 /ops/v1/explorer/proposal/{proposalId}
 /ops/v1/explorer/wallets/{walletAddress}
 /ops/v1/runtime/{aeron,media-driver,storage,blobstore,metrics}
-/ops/v1/config/osgi*
+/ops/v1/config
 /ops/v1/events/{recent,stats}
 /ops/v1/transactions/{summary,{transactionId}}
 /ops/v1/{finality,tarmk,tar-chain,blockchain/config}
