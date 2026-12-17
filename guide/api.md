@@ -83,7 +83,7 @@ These are the governed validator-native routes that runtime code emits with stab
 /v1/gc/status
 ```
 
-This list matches the `source` entries that `/v1/index` reports after the step B API surface change (`jackrabbit-oak` branch `fix/api-surface-step-b`, from trunk `15697cd70d`). `/v1/config` (contract `config.v1`, somarc/jackrabbit-oak#30) replaces the five `/v1/config/osgi*` routes.
+This list matches the `source` entries that `/v1/index` reports after the step B API surface change (somarc/jackrabbit-oak#32). `/v1/config` (contract `config.v1`, somarc/jackrabbit-oak#30) replaces the five `/v1/config/osgi*` routes.
 
 ### `local-ui`
 

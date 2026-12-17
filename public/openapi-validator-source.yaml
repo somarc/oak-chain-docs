@@ -7,7 +7,7 @@ info:
     This spec documents the governed validator-native routes that upstream composition may consume.
     It excludes local UI, local-diagnostic, and internal mutation routes.
 
-    The live validator manifest remains `/v1/index`; its `source` entries match the paths in this spec after the step B API surface change (`jackrabbit-oak` branch `fix/api-surface-step-b`, from trunk `15697cd70d`).
+    The live validator manifest remains `/v1/index`; its `source` entries match the paths in this spec after the step B API surface change (somarc/jackrabbit-oak#32).
 
     Every route in this spec requires the validator bearer token when `OAK_VALIDATOR_AUTH_TOKEN` is configured. Only `GET /health` and `GET /health/local` (local diagnostic, not in this spec) answer without a token.
 
