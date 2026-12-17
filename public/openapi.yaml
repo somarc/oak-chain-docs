@@ -472,67 +472,11 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '502':
           $ref: '#/components/responses/UpstreamUnavailable'
-  /ops/v1/config/osgi:
+  /ops/v1/config:
     get:
       tags: [Configuration]
-      summary: Effective OSGi values.
-      operationId: getOpsConfigOsgi
-      responses:
-        '200':
-          $ref: '#/components/responses/OpsOk'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '502':
-          $ref: '#/components/responses/UpstreamUnavailable'
-  /ops/v1/config/osgi/schema:
-    get:
-      tags: [Configuration]
-      summary: OSGi metadata schema.
-      operationId: getOpsConfigOsgiSchema
-      responses:
-        '200':
-          $ref: '#/components/responses/OpsOk'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '502':
-          $ref: '#/components/responses/UpstreamUnavailable'
-  /ops/v1/config/osgi/sources:
-    get:
-      tags: [Configuration]
-      summary: OSGi source provenance.
-      operationId: getOpsConfigOsgiSources
-      responses:
-        '200':
-          $ref: '#/components/responses/OpsOk'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '502':
-          $ref: '#/components/responses/UpstreamUnavailable'
-  /ops/v1/config/osgi/coverage:
-    get:
-      tags: [Configuration]
-      summary: OSGi coverage and gaps.
-      operationId: getOpsConfigOsgiCoverage
-      responses:
-        '200':
-          $ref: '#/components/responses/OpsOk'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '502':
-          $ref: '#/components/responses/UpstreamUnavailable'
-  /ops/v1/config/osgi/delta:
-    get:
-      tags: [Configuration]
-      summary: OSGi delta from defaults.
-      operationId: getOpsConfigOsgiDelta
+      summary: Effective validator configuration per PID (`config.v1`).
+      operationId: getOpsConfig
       responses:
         '200':
           $ref: '#/components/responses/OpsOk'

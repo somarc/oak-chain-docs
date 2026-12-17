@@ -77,18 +77,14 @@ These are the governed validator-native routes that runtime code emits with stab
 /v1/explorer/content/clusters/{clusterId}/tree
 /v1/explorer/content/clusters/{clusterId}/node
 /v1/explorer/content/clusters/{clusterId}/provenance
-/v1/config/osgi
-/v1/config/osgi/schema
-/v1/config/osgi/sources
-/v1/config/osgi/coverage
-/v1/config/osgi/delta
+/v1/config
 /v1/events/recent
 /v1/events/stats
 /v1/blockchain/config
 /v1/gc/status
 ```
 
-This list matches the `source` entries that `/v1/index` reports on `jackrabbit-oak` trunk `83ec001420` (2026-11-02).
+This list matches the `source` entries that `/v1/index` reports on `jackrabbit-oak` trunk `83ec001420` (2026-11-02), with `/v1/config` (contract `config.v1`, somarc/jackrabbit-oak#30) in place of the five `/v1/config/osgi*` routes.
 
 ### `local-ui`
 
@@ -180,11 +176,7 @@ The current edge worker publishes the following upstream contract today.
 /ops/v1/runtime/storage
 /ops/v1/runtime/blobstore
 /ops/v1/runtime/metrics
-/ops/v1/config/osgi
-/ops/v1/config/osgi/schema
-/ops/v1/config/osgi/sources
-/ops/v1/config/osgi/coverage
-/ops/v1/config/osgi/delta
+/ops/v1/config
 /ops/v1/events/recent
 /ops/v1/events/stats
 /ops/v1/transactions/summary
