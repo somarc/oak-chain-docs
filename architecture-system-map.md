@@ -70,7 +70,7 @@ Primary docs:
 
 | Component | Role | Canonical Doc |
 |---|---|---|
-| Validator ops UI (`/dashboard`, `/explorer`, `/console/configMgr`) | Runtime/ops entry surface | [Primary Signals](/guide/primary-signals) |
+| Validator ops UI (`/`, `/explorer`, `/console/configMgr`) | Runtime/ops entry surface | [Primary Signals](/guide/primary-signals) |
 | `oak-content-supply-chain-web` | Content ingest and policy entry surface | [Proposal Flow](/guide/proposal-flow) |
 | `oak-chain-sdk` | App integration surface | [Integration Guide](/guide/aem-integration) |
 | `oak-chain-connector` | AEM integration surface | [Integration Guide](/guide/aem-integration) |
