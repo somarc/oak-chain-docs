@@ -45,9 +45,9 @@ Local UI, browser, and diagnostic routes on the validator are allowed, but they 
 
 Validator token auth and edge auth are separate controls.
 
-On the validator, `/health*` and `/v1/ops/snapshots/{health,runtime,storage}` bypass token auth so monitors and edge adapters can stay alive during boot and failure.
+On the validator, only `GET /health` and `GET /health/local` are served without a token, so monitors and peer probes keep working during boot and failure.
 
-All other validator routes honor the validator bearer token when `OAK_VALIDATOR_AUTH_TOKEN` is configured.
+All other validator routes honor the validator bearer token when `OAK_VALIDATOR_AUTH_TOKEN` is configured. This includes `/v1/ops/snapshots/{health,runtime,storage}`, which were public before.
 
 On the edge adapter, `/ops/v1/*` accepts a bearer token when `OPS_API_AUTH_TOKEN` is configured, and `/ops/v1/runtime/*` can require the stricter runtime token when `OPS_RUNTIME_AUTH_TOKEN` is configured.
 
@@ -71,7 +71,6 @@ These are the governed validator-native routes that runtime code emits with stab
 /v1/settlement/proposals/{proposalId}
 /v1/settlement/transactions/{transactionHash}
 /v1/explorer/summary
-/v1/explorer/proposals/{proposalId}
 /v1/explorer/wallets/{walletAddress}
 /v1/explorer/content/nav
 /v1/explorer/content/clusters/{clusterId}/tree
@@ -84,7 +83,7 @@ These are the governed validator-native routes that runtime code emits with stab
 /v1/gc/status
 ```
 
-This list matches the `source` entries that `/v1/index` reports on `jackrabbit-oak` trunk `83ec001420` (2026-11-02), with `/v1/config` (contract `config.v1`, somarc/jackrabbit-oak#30) in place of the five `/v1/config/osgi*` routes.
+This list matches the `source` entries that `/v1/index` reports after the step B API surface change (`jackrabbit-oak` branch `fix/api-surface-step-b`, from trunk `15697cd70d`). `/v1/config` (contract `config.v1`, somarc/jackrabbit-oak#30) replaces the five `/v1/config/osgi*` routes.
 
 ### `local-ui`
 
@@ -92,7 +91,6 @@ These routes are validator-local browser surfaces for on-box operators.
 
 ```text
 /
-/dashboard
 /api-browser
 /explorer
 /console/configMgr
@@ -106,8 +104,6 @@ These routes expose useful local detail, but they are not canonical upstream pro
 /v1/index
 /health
 /health/local
-/health/deep
-/health/cluster
 /metrics
 /journal.log
 /manifest
@@ -120,12 +116,7 @@ These routes expose useful local detail, but they are not canonical upstream pro
 /api/cid/stats
 /api/cid/gateway/{oakBlobId}
 /v1/aeron/cluster-state
-/v1/aeron/raft-metrics
-/v1/aeron/node-status
-/v1/aeron/leadership-history
-/v1/aeron/replication-lag
 /v1/events/stream
-/v1/ops/events/stream
 ```
 
 ### `internal`
@@ -135,18 +126,44 @@ These routes are mutation, registration, and on-box query surfaces.
 ```text
 /v1/propose-write
 /v1/propose-delete
-/v1/proposals/pending/count
 /v1/proposals/{proposalId}/status
-/v1/wallets/stats
 /v1/wallets/content
 /v1/register-client
 /v1/peers
-/v1/head
 /v1/ops/operations/{operationId}
 /v1/binary/download-url/{blobId}
 /v1/ops/ipfs/health
 /v1/ops/ipfs/verify
 ```
+
+### Removed Routes
+
+The step B API surface change removed these validator routes. Use the replacement instead.
+
+| Removed | Use instead |
+|---|---|
+| `GET /v1/aeron/replication-lag` | `GET /v1/ops/snapshots/replication` (same fields under `data`) |
+| `GET /v1/aeron/raft-metrics` | `GET /v1/consensus/status` (`currentTerm`, `isLeader`, `currentLeader`, `reachableValidators`, `allFollowers`) |
+| `GET /v1/aeron/node-status` | `GET /v1/aeron/cluster-state` (`validatorIdentities`, role, member data) |
+| `GET /v1/aeron/leadership-history` | `GET /v1/aeron/cluster-state` field `leadershipHistory` (last 10 changes, oldest first) |
+| `GET /health/deep` | `GET /v1/ops/snapshots/runtime` and `GET /v1/ops/snapshots/storage` (token) |
+| `GET /health/cluster` | `GET /v1/ops/snapshots/health` (token); its `data` includes `hasQuorum` |
+| `GET /v1/head` | `GET /health` field `latestHead`, or storage snapshot `data.fileStore.latestHead` |
+| `GET /v1/proposals/pending/count` | `GET /v1/proposals/queue/stats` field `pendingCount`, or queue snapshot `data.pendingCount` |
+| `GET /v1/wallets/stats` | `GET /v1/explorer/wallets/{walletAddress}` (`meta`). The all-wallets listing has no replacement. |
+| `GET /dashboard` | `GET /` |
+| `GET /v1/explorer/proposals/{proposalId}` | `GET /v1/proposals/{proposalId}/status` (same fields, no explorer envelope; answers from replicated state after failover) |
+| `GET /v1/ops/events/stream` | `GET /v1/events/stream?format=ops` (same output) |
+
+### Payload Changes
+
+`GET /health` no longer contains `sharding`. Read `data.sharding` from `GET /v1/ops/snapshots/health` (token).
+
+`GET /health` keeps `success`, `status`, `timestamp`, `unhealthyReason` (when unhealthy), `clusterHealthy`, `reachableCount`, `totalMembers`, `quorumSize`, `currentRole`, `blobStoreType`, `blobStoreActive`, `latestHead`, and `latestEpochSeen`.
+
+Queue stats no longer contain `backpressureStats`. This applies to `/v1/proposals/queue/stats`, the `/v1/ops/snapshots/queue` `data`, and the explorer summary `queue.compact`. Read the structured fields instead: `backpressurePendingCount`, `backpressureMaxPending`, `backpressureActive`, `backpressureSentCount`, and `backpressureAckedCount`. The validator never emits `pendingEpochStats`.
+
+`GET /v1/explorer/summary` no longer contains `queue.raw`. `queue.compact` stays.
 
 ## Canonical Upstream `/ops/v1/*`
 
@@ -190,7 +207,7 @@ The current edge worker publishes the following upstream contract today.
 
 Every upstream response is wrapped by the edge adapter in a top-level envelope with `version`, `generatedAt`, `clusterId`, and `data`.
 
-Raw validator-local routes such as `/v1/aeron/*`, `/health/deep`, `/api/*`, `/metrics`, `/journal.log`, `/manifest`, `/segments/*`, `/dashboard`, `/api-browser`, `/explorer`, `/console/configMgr`, and `/v1/index` are not canonical upstream product contracts.
+Raw validator-local routes such as `/v1/aeron/*`, `/health/local`, `/api/*`, `/metrics`, `/journal.log`, `/manifest`, `/segments/*`, `/api-browser`, `/explorer`, `/console/configMgr`, and `/v1/index` are not canonical upstream product contracts.
 
 ## Recommended Query Order
 
@@ -201,14 +218,14 @@ Raw validator-local routes such as `/v1/aeron/*`, `/health/deep`, `/api/*`, `/me
 ## Validator Source Query Set
 
 ```bash
-# Canonical source truth
-curl -s http://127.0.0.1:8090/v1/consensus/leader | jq .
-curl -s http://127.0.0.1:8090/v1/consensus/status | jq .
-curl -s http://127.0.0.1:8090/v1/ops/snapshots/cluster | jq .
-curl -s http://127.0.0.1:8090/v1/ops/snapshots/queue | jq .
-curl -s http://127.0.0.1:8090/v1/ops/snapshots/replication | jq .
-curl -s http://127.0.0.1:8090/v1/ops/snapshots/runtime | jq .
-curl -s http://127.0.0.1:8090/v1/ops/snapshots/storage | jq .
+# Canonical source truth (set TOKEN to the validator token)
+curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8090/v1/consensus/leader | jq .
+curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8090/v1/consensus/status | jq .
+curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8090/v1/ops/snapshots/cluster | jq .
+curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8090/v1/ops/snapshots/queue | jq .
+curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8090/v1/ops/snapshots/replication | jq .
+curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8090/v1/ops/snapshots/runtime | jq .
+curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8090/v1/ops/snapshots/storage | jq .
 ```
 
 ## Upstream Query Set

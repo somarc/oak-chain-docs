@@ -69,7 +69,6 @@ These routes are the direct runtime contract emitted by `jackrabbit-oak`.
 /v1/settlement/proposals/{proposalId}
 /v1/settlement/transactions/{transactionHash}
 /v1/explorer/summary
-/v1/explorer/proposals/{proposalId}
 /v1/explorer/wallets/{walletAddress}
 /v1/explorer/content/nav
 /v1/explorer/content/clusters/{clusterId}/{tree,node,provenance}
@@ -87,7 +86,6 @@ Local UI surfaces:
 
 ```text
 /
-/dashboard
 /api-browser
 /explorer
 /console/configMgr
@@ -96,16 +94,16 @@ Local UI surfaces:
 Local diagnostic surfaces:
 
 ```text
-/health*
+/health
+/health/local
 /metrics
 /api/*
 /journal.log
 /manifest
 /gc.log
 /segments/*
-/v1/aeron/*
+/v1/aeron/cluster-state
 /v1/events/stream
-/v1/ops/events/stream
 ```
 
 Internal surfaces:
@@ -116,11 +114,13 @@ Internal surfaces:
 /v1/binary/*
 /v1/register-client
 /v1/peers
-/v1/head
+/v1/proposals/{proposalId}/status
 /v1/ops/operations/{operationId}
 ```
 
 These routes are valid parts of the runtime, but they are not the canonical non-local product contract.
+
+Only `/health` and `/health/local` answer without a token. The step B API surface change removed `/dashboard` (use `/`), `/v1/ops/events/stream` (use `/v1/events/stream?format=ops`), `/v1/head` (use `latestHead` on `/health`), `/v1/explorer/proposals/{proposalId}` (use `/v1/proposals/{proposalId}/status`), and the other `/v1/aeron/*` and `/health/*` diagnostic routes. See [API Reference](/guide/api#removed-routes).
 
 ### 7) Edge-Owned Upstream Contract
 

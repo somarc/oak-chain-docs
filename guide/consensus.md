@@ -29,7 +29,9 @@ Use `/v1/consensus/leader` and `/v1/consensus/status` for normalized leader and 
 
 Use `/v1/ops/snapshots/{cluster,queue,replication,runtime}` for governed consensus-adjacent observability.
 
-Treat `/v1/aeron/*` and `/health/deep` as local diagnostic detail.
+Treat `/v1/aeron/cluster-state` and `/health/local` as local diagnostic detail.
+
+Only `/health` and `/health/local` answer without a token. The ops snapshots need the validator token.
 
 Treat `/ops/v1/*` as the edge-owned remote contract built from source routes, not as a second consensus engine.
 
@@ -127,10 +129,11 @@ Use these only when the normalized source routes are not enough.
 
 ```bash
 curl -s http://127.0.0.1:8090/v1/aeron/cluster-state | jq .
-curl -s http://127.0.0.1:8090/v1/aeron/raft-metrics | jq .
-curl -s http://127.0.0.1:8090/v1/aeron/node-status?nodeId=0 | jq .
-curl -s http://127.0.0.1:8090/v1/aeron/replication-lag | jq .
 ```
+
+`/v1/aeron/cluster-state` carries `validatorIdentities`, role, member data, and `leadershipHistory` (last 10 changes, oldest first).
+
+Raft term and leader fields come from `/v1/consensus/status`. Replication lag comes from `/v1/ops/snapshots/replication`.
 
 ### 3. Canonical Upstream
 
@@ -189,7 +192,7 @@ Use `/v1/consensus/leader` for normalized leader lookup.
 
 Use `/v1/ops/snapshots/runtime` for governed runtime state.
 
-Use `/v1/aeron/*` only when you need raw local diagnostic detail.
+Use `/v1/aeron/cluster-state` only when you need raw local diagnostic detail.
 
 ```bash
 curl -s http://localhost:8090/v1/consensus/leader | jq .
