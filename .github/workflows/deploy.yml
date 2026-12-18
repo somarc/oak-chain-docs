@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy redirect stub to GitHub Pages
 
 on:
   push:
@@ -19,22 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
 
       - uses: actions/configure-pages@v4
 
-      - run: npm ci
-      - run: npm run build
-
+      # The site is retired: publish only the redirect stub.
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .vitepress/dist
+          path: redirect
 
   deploy:
     environment:

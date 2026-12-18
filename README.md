@@ -1,53 +1,20 @@
-# Oak Chain Documentation
+# Oak Chain Documentation (retired)
 
-> Distributed Content Repository - Ethereum meets Oak
+This VitePress site was retired on 2026-12-18. The Oak Chain docs live at
+https://oakchain.net/, built from
+[somarc/oak-chain-docs-eds](https://github.com/somarc/oak-chain-docs-eds).
 
-**Live Site**: https://somarc.github.io/oak-chain-docs
+`somarc.github.io/oak-chain-docs` now only redirects: each old path goes to the
+same path on oakchain.net, which redirects pages that moved. The stub is in
+`redirect/` and `.github/workflows/deploy.yml` publishes it.
 
-## What is Oak Chain?
+The OpenAPI contracts moved to the repositories that serve the routes:
 
-Oak Chain bridges Ethereum's economic security with Apache Jackrabbit Oak's enterprise content model:
+- Validator source routes:
+  [`oak-segment-consensus/docs/openapi-validator-source.yaml`](https://github.com/somarc/jackrabbit-oak/blob/trunk/oak-segment-consensus/docs/openapi-validator-source.yaml)
+  in somarc/jackrabbit-oak
+- Edge `/ops/v1/*` routes:
+  [`openapi.yaml`](https://github.com/somarc/oak-chain-edge-worker/blob/main/openapi.yaml)
+  in somarc/oak-chain-edge-worker
 
-- **Aeron Cluster** for Raft consensus
-- **Ethereum payments** for economic security  
-- **Oak segments** for content storage
-- **IPFS** for binary storage
-
-## Why Teams Start Here
-
-If you run Oak or AEM-backed content, the main risk is simple: writes can be hard to attribute and trust can be operator-dependent.
-
-Oak Chain keeps your existing Oak mental model while adding signed, economically authorized, validator-replicated writes.
-
-## 5-Minute Micro-Win
-
-1. Open the docs home: https://somarc.github.io/oak-chain-docs
-2. Jump to the [Developer Guide](https://somarc.github.io/oak-chain-docs/guide/)
-3. Run a local 3-validator cluster and verify leader/follower state
-4. Submit one signed write and confirm replicated durability
-
-Most teams miss this because they evaluate blockchain as a replacement stack. Oak Chain is designed as an extension path.
-
-## Local Development
-
-```bash
-npm install
-npm run dev
-```
-
-Then open the local dev server URL shown in terminal.
-
-## Build
-
-```bash
-npm run build
-npm run preview
-```
-
-## Next Step
-
-Start with the [Developer Guide](https://somarc.github.io/oak-chain-docs/guide/) to get a local proof before changing any production architecture.
-
-## License
-
-Apache 2.0
+The rest of this repository is kept, unmaintained, as history.

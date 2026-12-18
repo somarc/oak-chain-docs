@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Oak Chain docs moved to oakchain.net</title>
+  <script>
+    // Every page of the retired site has the same path on oakchain.net, which redirects moved pages itself.
+    (function () {
+      var path = location.pathname.replace(/^\/oak-chain-docs/, '') || '/';
+      var specs = {
+        '/openapi-validator-source.yaml': 'https://github.com/somarc/jackrabbit-oak/blob/trunk/oak-segment-consensus/docs/openapi-validator-source.yaml',
+        '/openapi.yaml': 'https://github.com/somarc/oak-chain-edge-worker/blob/main/openapi.yaml'
+      };
+      location.replace(specs[path] ||
+        'https://oakchain.net' + path.replace(/\.html$/, '').replace(/\/index$/, '/') + location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p>The Oak Chain docs moved to <a href="https://oakchain.net/">oakchain.net</a>.</p>
+</body>
+</html>
